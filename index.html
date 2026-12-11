@@ -19,6 +19,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
+/* ÁREA PRINCIPAL */
 .hero {
     min-height: 100vh;
     position: relative;
@@ -29,6 +30,7 @@ body {
     padding: 25px;
 }
 
+/* VÍDEO DE FUNDO */
 .video-bg {
     position: absolute;
     inset: -10px;
@@ -40,6 +42,7 @@ body {
     pointer-events: none;
 }
 
+/* CAMADA ESCURA */
 .overlay {
     position: absolute;
     inset: 0;
@@ -51,11 +54,29 @@ body {
     z-index: 1;
 }
 
+/* CONTEÚDO */
 .conteudo {
     position: relative;
     z-index: 2;
     text-align: center;
     max-width: 650px;
+    width: 100%;
+}
+
+/* FOTO DE PERFIL */
+.perfil {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+}
+
+.foto-perfil {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff4596;
+    box-shadow: 0 0 25px #ff459655;
 }
 
 .tag {
@@ -106,6 +127,7 @@ h1 span {
     box-shadow: 0 5px 25px #d0006544;
 }
 
+/* GALERIA */
 .galeria {
     padding: 55px 20px;
     text-align: center;
@@ -137,17 +159,13 @@ h1 span {
     object-fit: cover;
     border-radius: 15px;
 
-    /* DESFOQUE FORTE E PERMANENTE */
     filter: blur(18px) brightness(.45);
 
-    /* PROTEÇÃO VISUAL */
     pointer-events: none;
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
     -webkit-touch-callout: none;
-
-    /* Não revelar ao passar o mouse */
     transition: none;
 }
 
@@ -156,6 +174,7 @@ h1 span {
     transform: none;
 }
 
+/* COMPRA */
 .compra {
     padding: 55px 20px;
     text-align: center;
@@ -198,6 +217,7 @@ h1 span {
     margin-top: 20px;
 }
 
+/* RODAPÉ */
 footer {
     text-align: center;
     padding: 25px;
@@ -206,6 +226,7 @@ footer {
     background: #080608;
 }
 
+/* CELULAR */
 @media(max-width: 600px) {
     .fotos {
         grid-template-columns: repeat(2, 1fr);
@@ -214,21 +235,48 @@ footer {
     .fotos img {
         height: 190px;
     }
+
+    .foto-perfil {
+        width: 110px;
+        height: 110px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- INÍCIO -->
 <section class="hero">
 
-    <video class="video-bg" autoplay muted loop playsinline>
+    <!-- VÍDEO DE FUNDO AUTOMÁTICO -->
+    <video
+        class="video-bg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="perfil.jpg"
+    >
         <source src="video-fundo.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo.
     </video>
 
+    <!-- CAMADA ESCURA -->
     <div class="overlay"></div>
 
     <div class="conteudo">
+
+        <!-- FOTO DE PERFIL -->
+        <div class="perfil">
+            <img
+                src="perfil.jpg"
+                alt="Foto de perfil"
+                class="foto-perfil"
+            >
+        </div>
+
         <div class="tag">🔞 CONTEÚDO 18+</div>
 
         <h1>Meu lado <span>exclusivo</span> ❤️</h1>
@@ -245,9 +293,11 @@ footer {
         <a href="#comprar" class="botao">
             🔥 QUERO MEU ACESSO
         </a>
+
     </div>
 </section>
 
+<!-- GALERIA -->
 <section class="galeria">
 
     <h2>Um pouco do meu conteúdo ❤️</h2>
@@ -266,6 +316,7 @@ footer {
 
 </section>
 
+<!-- PAGAMENTO -->
 <section class="compra" id="comprar">
 
     <div class="caixa">
@@ -300,32 +351,45 @@ footer {
 </footer>
 
 <script>
+
+/* COPIAR PIX */
 function copiarPix() {
+
     const chave = document.getElementById("pix").innerText.trim();
 
     navigator.clipboard.writeText(chave)
-    .then(() => alert("Chave Pix copiada! Abra seu banco para realizar o pagamento."))
-    .catch(() => alert("Selecione e copie a chave Pix manualmente."));
+    .then(() => {
+        alert("Chave Pix copiada! Abra seu banco para realizar o pagamento.");
+    })
+    .catch(() => {
+        alert("Selecione e copie a chave Pix manualmente.");
+    });
+
 }
 
-/* BLOQUEIO DO MENU NAS IMAGENS */
+/* BLOQUEAR MENU NAS IMAGENS */
 document.addEventListener("contextmenu", function(e) {
+
     if (e.target.closest(".fotos img")) {
         e.preventDefault();
     }
+
 });
 
-/* BLOQUEIO DE ARRASTAR IMAGENS */
+/* BLOQUEAR ARRASTAR IMAGENS */
 document.addEventListener("dragstart", function(e) {
+
     if (e.target.closest(".fotos img")) {
         e.preventDefault();
     }
+
 });
 
-/* BLOQUEIO DE SELEÇÃO NA GALERIA */
+/* BLOQUEAR SELEÇÃO NA GALERIA */
 document.querySelector(".fotos").addEventListener("selectstart", function(e) {
     e.preventDefault();
 });
+
 </script>
 
 </body>
