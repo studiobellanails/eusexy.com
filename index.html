@@ -13,232 +13,284 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #090609;
-    color: white;
+    background: #090817;
+    color: #fff;
     font-family: Arial, sans-serif;
 }
 
-/* ÁREA PRINCIPAL */
+/* FUNDO COM VÍDEO */
 .hero {
-    min-height: 100vh;
     position: relative;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
     overflow: hidden;
-    padding: 25px;
 }
 
-/* VÍDEO DE FUNDO */
 .video-bg {
     position: absolute;
-    inset: -10px;
-    width: calc(100% + 20px);
-    height: calc(100% + 20px);
+    inset: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
     object-fit: cover;
-    filter: blur(14px) brightness(.35);
+    filter: blur(5px) brightness(.48);
     z-index: 0;
     pointer-events: none;
 }
 
-/* CAMADA ESCURA */
 .overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        180deg,
-        rgba(0,0,0,.3),
-        rgba(15,0,10,.85)
+        135deg,
+        rgba(25,12,65,.50),
+        rgba(5,8,30,.65),
+        rgba(55,12,65,.45)
     );
     z-index: 1;
 }
 
-/* CONTEÚDO */
 .conteudo {
     position: relative;
     z-index: 2;
-    text-align: center;
     max-width: 650px;
     width: 100%;
 }
 
-/* FOTO DE PERFIL */
 .perfil {
-    margin-bottom: 25px;
-    display: flex;
-    justify-content: center;
-}
-
-.foto-perfil {
     width: 130px;
     height: 130px;
-    border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #ff4596;
-    box-shadow: 0 0 25px #ff459655;
+    border-radius: 50%;
+    border: 3px solid #b78cff;
+    box-shadow: 0 0 25px rgba(183,140,255,.65);
+    margin-bottom: 20px;
 }
 
 .tag {
     display: inline-block;
-    background: #b9005b;
-    padding: 9px 18px;
+    background: linear-gradient(90deg,#8b5cf6,#d946ef);
+    padding: 9px 20px;
     border-radius: 30px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 20px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
 }
 
 h1 {
-    font-size: clamp(34px, 7vw, 58px);
-    margin-bottom: 18px;
-}
-
-h1 span {
-    color: #ff4d9b;
+    font-size: 38px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg,#fff,#c4a1ff,#f0a5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .descricao {
-    color: #eee;
-    line-height: 1.7;
-    font-size: 16px;
-    margin-bottom: 22px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #e5ddf8;
+    margin-bottom: 20px;
 }
 
 .preco {
-    font-size: 42px;
+    font-size: 32px;
     font-weight: bold;
-    color: #ff65aa;
+    color: #c4a1ff;
     margin: 20px 0;
 }
 
 .botao {
-    display: block;
-    background: linear-gradient(90deg,#c0005c,#ff4596);
+    display: inline-block;
+    background: linear-gradient(90deg,#7951e8,#c13ce8);
     color: white;
     text-decoration: none;
-    border: 0;
-    border-radius: 40px;
-    padding: 18px;
-    font-size: 17px;
+    padding: 15px 25px;
+    border-radius: 30px;
     font-weight: bold;
-    width: 100%;
-    cursor: pointer;
-    box-shadow: 0 5px 25px #d0006544;
+    box-shadow: 0 5px 25px rgba(145,75,230,.35);
+    transition: .3s;
+    text-align: center;
+}
+
+.botao:hover {
+    filter: brightness(1.15);
+    transform: scale(1.03);
 }
 
 /* GALERIA */
-.galeria {
+section {
     padding: 55px 20px;
     text-align: center;
-    background: #100b10;
 }
 
-.galeria h2 {
-    font-size: 29px;
-    margin-bottom: 12px;
+section h2 {
+    margin-bottom: 25px;
+    color: #d5baff;
 }
 
-.galeria p {
-    color: #bbb;
-    margin-bottom: 28px;
-}
-
-.fotos {
-    max-width: 1000px;
-    margin: auto;
+.galeria {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    overflow: hidden;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    max-width: 950px;
+    margin: auto;
 }
 
-.fotos img {
+.galeria img {
     width: 100%;
-    height: 260px;
+    height: 230px;
     object-fit: cover;
-    border-radius: 15px;
-
+    border-radius: 12px;
+    border: 1px solid rgba(183,140,255,.35);
     filter: blur(18px) brightness(.45);
-
-    pointer-events: none;
     user-select: none;
-    -webkit-user-select: none;
     -webkit-user-drag: none;
-    -webkit-touch-callout: none;
-    transition: none;
-}
-
-.fotos img:hover {
-    filter: blur(18px) brightness(.45);
-    transform: none;
 }
 
 /* COMPRA */
 .compra {
-    padding: 55px 20px;
-    text-align: center;
-}
-
-.caixa {
-    max-width: 430px;
+    max-width: 520px;
+    width: 100%;
     margin: auto;
-    background: #1a1119;
-    border: 1px solid #57223e;
-    border-radius: 20px;
-    padding: 28px 22px;
+    background: linear-gradient(145deg,#17132c,#21132c);
+    border: 1px solid #9b70ed;
+    border-radius: 18px;
+    padding: 30px 20px;
+    box-shadow: 0 0 30px rgba(132,82,220,.15);
 }
 
-.caixa h2 {
+.compra h2 {
+    color: #d5baff;
+    margin-bottom: 15px;
+}
+
+.texto-compra {
+    color: #e5ddf8;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.etapa {
+    margin-top: 28px;
+    padding: 20px;
+    background: rgba(155,112,237,.10);
+    border: 1px solid rgba(183,140,255,.3);
+    border-radius: 14px;
+}
+
+.etapa h3 {
+    color: #d5baff;
     margin-bottom: 12px;
 }
 
-.valor {
-    font-size: 40px;
-    color: #ff62a9;
-    font-weight: bold;
-    margin: 20px 0;
+.etapa p {
+    color: #e5ddf8;
+    line-height: 1.6;
+    margin-bottom: 18px;
 }
 
-.chave {
-    background: #090609;
-    border: 1px solid #493040;
-    padding: 14px;
-    border-radius: 9px;
-    margin: 18px 0;
-    font-size: 12px;
-    overflow-wrap: anywhere;
+.pix {
+    background: #0d0a1b;
+    border: 1px solid #49336e;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    word-break: break-all;
+    color: #d5baff;
+}
+
+.botao-pix {
+    border: none;
+    background: linear-gradient(90deg,#7951e8,#c13ce8);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.botao-pix:hover {
+    transform: scale(1.04);
+    filter: brightness(1.12);
+}
+
+/* FACEBOOK */
+.facebook .botao {
+    background: linear-gradient(90deg,#0866ff,#3985ff);
+    display: block;
+    margin-top: 15px;
+}
+
+.whatsapp {
+    border-color: rgba(65,200,120,.5);
+}
+
+.whatsapp h3 {
+    color: #75e6a1;
+}
+
+.whatsapp p {
+    margin-bottom: 0;
+}
+
+.whatsapp .botao {
+    background: linear-gradient(90deg,#159957,#38b86d);
+    display: block;
+    margin-top: 15px;
 }
 
 .aviso {
-    color: #aaa;
-    font-size: 12px;
-    line-height: 1.7;
-    margin-top: 20px;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #c4a1ff;
+    line-height: 1.5;
 }
 
 /* RODAPÉ */
 footer {
     text-align: center;
     padding: 25px;
-    color: #777;
-    font-size: 12px;
-    background: #080608;
+    color: #a99bbd;
+    font-size: 13px;
+    background: #090817;
 }
 
 /* CELULAR */
-@media(max-width: 600px) {
-    .fotos {
-        grid-template-columns: repeat(2, 1fr);
+@media(max-width:600px) {
+    h1 {
+        font-size: 29px;
     }
 
-    .fotos img {
-        height: 190px;
-    }
-
-    .foto-perfil {
+    .perfil {
         width: 110px;
         height: 110px;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .galeria img {
+        height: 180px;
+    }
+
+    .compra {
+        padding: 24px 15px;
+    }
+
+    .botao {
+        font-size: 13px;
+        padding: 14px 18px;
     }
 }
 </style>
@@ -246,108 +298,150 @@ footer {
 
 <body>
 
-<!-- INÍCIO -->
-<section class="hero">
+<!-- APRESENTAÇÃO -->
+<header class="hero">
 
-    <!-- VÍDEO DE FUNDO AUTOMÁTICO -->
-    <video
-        class="video-bg"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="perfil.jpg"
-    >
+    <video class="video-bg" autoplay muted loop playsinline preload="auto" poster="perfil.jpg">
         <source src="video-fundo.mp4" type="video/mp4">
-        Seu navegador não suporta vídeo.
     </video>
 
-    <!-- CAMADA ESCURA -->
     <div class="overlay"></div>
 
     <div class="conteudo">
 
-        <!-- FOTO DE PERFIL -->
-        <div class="perfil">
-            <img
-                src="perfil.jpg"
-                alt="Foto de perfil"
-                class="foto-perfil"
-            >
-        </div>
+        <img src="perfil.jpg" class="perfil" alt="Foto de perfil">
 
         <div class="tag">🔞 CONTEÚDO 18+</div>
 
-        <h1>Meu lado <span>exclusivo</span> ❤️</h1>
+        <h1>Meu lado exclusivo ❤️</h1>
 
         <p class="descricao">
             Bem-vindo ao meu espaço exclusivo!
-            Aqui você encontra meu conteúdo especial,
-            com fotos e vídeos preparados para meus assinantes.
-            Garanta seu acesso e aproveite!
+            Preparei um conteúdo especial para quem deseja
+            conhecer um pouco mais.
         </p>
 
         <div class="preco">R$ 49,90</div>
 
         <a href="#comprar" class="botao">
-            🔥 QUERO MEU ACESSO
+            QUERO ACESSAR AGORA
         </a>
 
     </div>
-</section>
+</header>
 
 <!-- GALERIA -->
-<section class="galeria">
+<section>
+    <h2>✨ Uma prévia do conteúdo</h2>
 
-    <h2>Um pouco do meu conteúdo ❤️</h2>
-    <p>Confira algumas prévias exclusivas.</p>
-
-    <div class="fotos">
-
-        <img src="foto1.jpg" alt="Prévia exclusiva" draggable="false">
-        <img src="foto2.jpg" alt="Prévia exclusiva" draggable="false">
-        <img src="foto3.jpg" alt="Prévia exclusiva" draggable="false">
-        <img src="foto4.jpg" alt="Prévia exclusiva" draggable="false">
-        <img src="foto5.jpg" alt="Prévia exclusiva" draggable="false">
-        <img src="foto6.jpg" alt="Prévia exclusiva" draggable="false">
-
+    <div class="galeria">
+        <img src="foto1.jpg" alt="Prévia 1">
+        <img src="foto2.jpg" alt="Prévia 2">
+        <img src="foto3.jpg" alt="Prévia 3">
+        <img src="foto4.jpg" alt="Prévia 4">
+        <img src="foto5.jpg" alt="Prévia 5">
+        <img src="foto6.jpg" alt="Prévia 6">
     </div>
-
 </section>
 
-<!-- PAGAMENTO -->
-<section class="compra" id="comprar">
+<!-- ÁREA DE COMPRA -->
+<section id="comprar">
 
-    <div class="caixa">
+    <div class="compra">
 
-        <h2>Garanta seu acesso 🔥</h2>
+        <h2>💜 Garanta seu acesso exclusivo</h2>
 
-        <p>Pagamento único via Pix</p>
+        <p class="texto-compra">
+            Siga as etapas abaixo para realizar sua compra
+            e receber seu conteúdo exclusivo.
+        </p>
 
-        <div class="valor">R$ 49,90</div>
+        <div class="preco">R$ 49,90</div>
 
-        <p>Chave Pix:</p>
+        <!-- PIX -->
+        <div class="etapa">
 
-        <div class="chave" id="pix">
-            53e6cff8-030a-4646-afb6-e37791efe672
+            <h3>1. Faça o pagamento via Pix</h3>
+
+            <p>
+                Copie a chave Pix abaixo e realize o pagamento
+                do valor de R$ 49,90.
+            </p>
+
+            <div class="pix" id="chavePix">
+                53e6cff8-030a-4646-afb6-e37791efe672
+            </div>
+
+            <button class="botao-pix" onclick="copiarPix()">
+                COPIAR CHAVE PIX
+            </button>
+
         </div>
 
-        <button class="botao" onclick="copiarPix()">
-            📋 COPIAR CHAVE PIX
-        </button>
+        <!-- FACEBOOK -->
+        <div class="etapa facebook">
+
+            <h3>2. Envie seu comprovante pelo Facebook</h3>
+
+            <p>
+                Após realizar o pagamento, clique no botão abaixo
+                para acessar meu perfil no Facebook.
+                Envie uma mensagem pelo Messenger com seu
+                comprovante de pagamento.
+            </p>
+
+            <a
+                class="botao"
+                href="https://www.facebook.com/profile.php?id=61597227874521"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                📩 ENVIAR COMPROVANTE PELO FACEBOOK
+
+            </a>
+
+        </div>
+
+        <!-- LIBERAÇÃO -->
+        <div class="etapa">
+
+            <h3>3. Receba seu conteúdo exclusivo</h3>
+
+            <p>
+                Depois de receber e confirmar seu comprovante,
+                vou disponibilizar as instruções e o acesso
+                ao conteúdo adquirido.
+            </p>
+
+        </div>
+
+        <!-- WHATSAPP -->
+        <div class="etapa whatsapp">
+
+            <h3>💬 Receba meu contato de WhatsApp</h3>
+
+            <p>
+                Após a confirmação da compra, também enviarei
+                meu contato de WhatsApp pelo Facebook para
+                facilitar nosso atendimento e suporte.
+            </p>
+
+        </div>
 
         <p class="aviso">
-            🔞 Conteúdo exclusivo para maiores de 18 anos.
-            O acesso é liberado após a confirmação do pagamento.
+            🔒 A liberação do conteúdo e o envio do contato
+            de WhatsApp acontecem após a confirmação do pagamento.
         </p>
 
     </div>
 
 </section>
 
+<!-- RODAPÉ -->
 <footer>
-    © 2026 - Conteúdo exclusivo | Todos os direitos reservados.
+    © 2026 • Conteúdo exclusivo para maiores de 18 anos.
+    <br><br>
+    Acesso destinado exclusivamente a adultos.
 </footer>
 
 <script>
@@ -355,39 +449,51 @@ footer {
 /* COPIAR PIX */
 function copiarPix() {
 
-    const chave = document.getElementById("pix").innerText.trim();
+    const chave = "53e6cff8-030a-4646-afb6-e37791efe672";
 
-    navigator.clipboard.writeText(chave)
-    .then(() => {
-        alert("Chave Pix copiada! Abra seu banco para realizar o pagamento.");
-    })
-    .catch(() => {
-        alert("Selecione e copie a chave Pix manualmente.");
-    });
+    if (navigator.clipboard && window.isSecureContext) {
 
+        navigator.clipboard.writeText(chave)
+        .then(() => {
+            alert("Chave Pix copiada com sucesso!");
+        })
+        .catch(() => copiarAlternativo(chave));
+
+    } else {
+
+        copiarAlternativo(chave);
+
+    }
 }
 
-/* BLOQUEAR MENU NAS IMAGENS */
-document.addEventListener("contextmenu", function(e) {
+function copiarAlternativo(texto) {
 
-    if (e.target.closest(".fotos img")) {
-        e.preventDefault();
-    }
+    const campo = document.createElement("textarea");
 
-});
+    campo.value = texto;
 
-/* BLOQUEAR ARRASTAR IMAGENS */
-document.addEventListener("dragstart", function(e) {
+    document.body.appendChild(campo);
 
-    if (e.target.closest(".fotos img")) {
-        e.preventDefault();
-    }
+    campo.select();
 
-});
+    document.execCommand("copy");
 
-/* BLOQUEAR SELEÇÃO NA GALERIA */
-document.querySelector(".fotos").addEventListener("selectstart", function(e) {
-    e.preventDefault();
+    campo.remove();
+
+    alert("Chave Pix copiada com sucesso!");
+}
+
+/* PROTEÇÃO BÁSICA DA GALERIA */
+document.querySelectorAll(".galeria img").forEach(imagem => {
+
+    imagem.addEventListener("contextmenu", evento => {
+        evento.preventDefault();
+    });
+
+    imagem.addEventListener("dragstart", evento => {
+        evento.preventDefault();
+    });
+
 });
 
 </script>
